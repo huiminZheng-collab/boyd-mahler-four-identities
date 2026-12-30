@@ -1,0 +1,271 @@
+\section{A pair of modular units at one auxiliary prime}\label{sec:target}
+
+We first construct both regulator classes without a comparison of their
+rational structures. The choice of level will work for every odd integer
+\(k>4\) for which the root number is \(+1\). The target detects the derivative
+at zero provided the central value is nonzero.
+
+\subsection{The source and the period convention}
+On the normalization of \(k+x+x^{-1}+y+y^{-1}=0\) put
+\[
+ X=-4xy,\qquad V=4(x-y)(1+xy),\qquad
+ E=E_k:\ V^2=X(X^2+(k^2-8)X+16).
+\]
+The inverse follows from \((x+y)(1+xy)=-kxy\). Substituting
+\(X=4z,\ V=4(2w+z)\) gives the integral model
+\[
+ w^2+zw=z^3+\frac{k^2-9}{4}z^2+z,\quad
+ \Delta_E=k^2(k^2-16),\quad
+ \omega_E=\frac{dX}{V}=\frac{dz}{2w+z}=\frac{d\log x}{y-y^{-1}} .
+\]
+Its \(c_4=(k^2-8)^2-48\) is a unit at every bad prime. Thus the model
+is minimal and the conductor \(N=\operatorname{rad}(k(k^2-16))\) is odd
+and squarefree. At a prime dividing \(k\) the nodal cubic is \(X(X-4)^2\)
+on the right, and at a prime dividing \(k^2-16\) it is \(X(X+4)^2\).
+The former is split and the latter is split exactly for \(p\equiv1\bmod4\).
+At 2 the model has four points including infinity, giving \(a_2=-1\).
+
+Write \(\Omega^+,i\Omega^-\) for the primitive real and imaginary periods,
+with \(\Omega^\pm>0\). The three real roots give a rectangular lattice.
+Let \(\gamma^+,\gamma^-\) be the corresponding oriented basis, in that order.
+For sums of symbols with trivial tame symbols we use
+\[
+ \eta(g,h)=\log|g|\,d\arg h-\log|h|\,d\arg g,\qquad
+ R_E(\{g,h\})=\frac{1}{2\pi}\int_{\gamma^-}\eta(g,h).
+\]
+The integrals are taken off the supports and extended additively.
+For \(\xi=\{x,y\}\) the path \(x=e^{-i\theta},\ y<-1\), \(0\le\theta\le2\pi\),
+is simple closed with positive imaginary differential. Its nonzero homology
+class is therefore primitive and equals \(\gamma^-\). Jensen's formula
+gives \(R_E(\xi)=m(P_k)>0\). At a discrete valuation where either slot
+is a nonunit, invert the slots as necessary to have poles. The equation
+forces equal pole orders \(l\) and leading ratio \(-1\), since the
+integer \(k\) is integral. The tame sign is then \((-1)^{l^2+l}=1\).
+
+\subsection{Choosing the signs}
+Let \(f=\sum_{n\ge1}a_nq^n\) be the corresponding normalized newform,
+\(q=e^{2\pi i\tau}\), and write \(s=\omega(N)\) for the number of bad primes.
+Choose the modular parametrization \(\phi:X_0(N)\to E\) via the optimal
+quotient followed by a rational cyclic isogeny. Such an isogeny can be
+chosen by removing multiplication maps whenever the kernel contains
+a full group of prime torsion. Normalize \(\phi(\infty)=O\) and
+\(\phi^*\omega_E=c\,2\pi i f\,d\tau\), \(c>0\).
+
+\begin{proposition}\label{prop:goodtarget}
+Assume the root number is \(+1\). There is a function field class
+\(T\) on \(E\), obtained by transfer of a single symbol from \(X_0(2N)\),
+with trivial tame symbols at all discrete valuations, such that
+\[
+ R_E(T)=H L'(E,0),\qquad
+ H=2^{s-1}24^2 h_E,\qquad h_E=\frac{4cL(f,1)}{\Omega^+}\in\mathbb Z,
+ \qquad c\in\mathbb Z,\quad 1\le c\le163 .
+\]
+\end{proposition}
+
+\begin{proof}
+The optimal quotient has Manin constant of absolute value one
+by \cite[Theorem 1.2]{Ces}. Pulling back N\'eron differentials by the
+isogeny and its dual shows that \(c\) is integral and divides its degree.
+The Mazur--Kenku list in \cite[Theorem 4.4]{DLNS} gives the bound.
+The three branches of \(T_2\) send \([0]-[\infty]\) to three copies
+of this divisor in sum, since \(1/2\) represents the cusp 0 for odd \(N\).
+On the elliptic quotient \(T_2\) acts as \(a_2=-1\), as seen on the
+differential in characteristic zero. Hence \(4\phi(0)=O\).
+The integral of \(2\pi i f\,d\tau\) down the imaginary axis from
+\(\infty\) to 0 is \(L(f,1)\), proving the integrality of \(h_E\).
+
+Put \(M=2N\). Define signs on its prime divisors by
+\(\delta_p=-a_p\) for \(p\mid N\) and \(\delta_2=1\), and let \(S\)
+be the set of negative signs. The root number is
+\(-\prod_{p\mid N}\delta_p\), so \(|S|\) is odd.
+If \(|S|=1\), choose \(t_0\mid N\) prime outside \(S\), possible
+since \(k,k+4\) are coprime and exceed one. Otherwise choose any prime
+\(t_0\mid N\). Take \(\alpha\) negative precisely at \(2,t_0\),
+and put \(\beta=\alpha\delta\). Extend all signs multiplicatively
+to divisors of \(M\). The negative set of \(\beta\) has odd cardinality
+at least three. The reason for the auxiliary prime is that each of
+\(\chi=\alpha,\beta\) now satisfies both
+\(\sum_{j\mid M}\chi_j=0\) and
+\(\sum_{j\mid M,\ p\mid j}\chi_j=0\) for every \(p\mid M\).
+
+With \(\Delta(\tau)=q\prod_{n\ge1}(1-q^n)^{24}\), set
+\[
+ u=\prod_{j\mid M}\Delta(j\tau)^{\alpha_j},\qquad
+ v=\prod_{j\mid M}\Delta(j\tau)^{\beta_j}.
+\]
+These are rational modular units by their weights and rational expansions.
+For \(Q\mid M\) take \(W_Q=\left(\begin{smallmatrix}Q&B'\\ M&Qd'\end{smallmatrix}\right)\)
+with \(Qd'-B'M/Q=1\). For \(g_0=(j,Q)\) and \(j'=jQ/g_0^2\), one has
+\[
+ jW_Q\tau=
+ \begin{pmatrix}g_0&jB'/g_0\\M/(g_0j')&Qd'/g_0\end{pmatrix}(j'\tau).
+\]
+The matrix lies in \(\mathrm{SL}_2(\mathbb Z)\). In each product the factor
+\(((M\tau+Qd')/g_0)^{12}\) cancels by the two sums above. Thus
+\(u\circ W_Q=u^{\alpha_Q}\) and \(v\circ W_Q=v^{\beta_Q}\) exactly.
+
+\medskip\noindent\textit{All residues.}
+Write
+\[
+ A=\prod_{p\mid M}(1+\alpha_p p)>0,\quad
+ B=-\prod_{p\mid M}(1+\beta_p p)>0,\quad
+ a=\frac{A}{\gcd(A,B)},\quad b=\frac{B}{\gcd(A,B)} .
+\]
+Take \(K=\{(-1)^a u,v\}\) and \(T=(\phi\circ\mathrm{pr})_*K\),
+where \(\mathrm{pr}:X_0(2N)\to X_0(N)\) is the degeneracy map
+\(\tau\mapsto\tau\). We transfer the entire symbol.
+At the \(2^{s+1}\) cusps use the parameters transported by \(W_Q\)
+from infinity. The functions \(U=u+u^{-1},\,V_0=v+v^{-1}\) there
+have expansions \(q^{-A},q^{-B}\) times elements of \(1+q\mathbb Z[[q]]\).
+
+Set \(r=1/U,\ J=V_0^a/U^b,\ e=2^{s+1}A\).
+The characteristic polynomial of multiplication by \(J\) over
+\(\mathbb Q(r)\) has the form
+\[
+ Z^e+\sum_{j=1}^e c_j(r) Z^{e-j},\qquad
+ c_j\in\mathbb Z[r],\quad \deg c_j\le bj,
+\]
+and reduces at \(r=0\) to \((Z-1)^e\).
+Indeed \(J\) is regular over finite \(r\), and \(r^{-b}J=V_0^a\)
+is regular over infinity, giving polynomiality and the degree bound
+over \(\mathbb Q\). For integrality complete at \(r=0\).
+The blocks of the completed field extension are the cusp fields
+\(\mathbb Q((q))\). In every block \(r=q^A(1+q\mathbb Z[[q]])\),
+so \(\mathbb Z[[q]]\) is free over \(\mathbb Z[[r]]\) on
+\(1,q,\ldots,q^{A-1}\) by successive cancellation of lowest powers.
+Multiplication by \(J\) preserves this module and \(J-1\) acts
+nilpotently modulo \(r\). Taking the product of the characteristic
+polynomials proves both assertions.
+
+Now let \(w\) be any discrete valuation. If \(U\) is integral,
+multiply the equation for \(J\) by \(U^{be}\) to obtain a monic integral
+equation for \(V_0^a\). Both slots are units. Otherwise \(w(r)>0\),
+so \(J\) has residue one. Invert \(u,v\) separately if needed to
+obtain \(u_-,v_-\) of negative valuations \(-al,-bl\) for an integer
+\(l>0\), using \(\gcd(a,b)=1\). Then \(v_-^a/u_-^b\) has residue one.
+The tame symbol of \(\{(-1)^a u_-,v_-\}\) is
+\((-1)^{ab(l^2+l)}=1\). Inversion preserves this conclusion,
+and compatibility of transfer with residue norms gives it for \(T\).
+
+\medskip\noindent\textit{Unfolding at level \(2N\).}
+We adapt \cite[\S3]{Mellit}, keeping the oldform contribution at 2.
+Write \(\tau=x_1+i x_2,\ dA=dx_1\,dx_2\), and define
+\[
+ g=f+2f(2\tau),\qquad B_v=\frac{v'}{2\pi i v},\qquad
+ F(\tau,z)=\sum_{j\mid M}\alpha_j\mathcal E(j\tau,z),
+\]
+where the full-level Eisenstein series \(\mathcal E\) has leading term
+\(x_2^z\). The two differentials in \(g\) are exchanged by \(W_2\)
+because \(W_2=\left(\begin{smallmatrix}1&B'\\ N&2d'\end{smallmatrix}\right)
+\operatorname{diag}(2,1)\). Both have sign \(-a_p\) at \(W_p\)
+for \(p\mid N\), by moving \(\operatorname{diag}(2,1)\) through \(W_p\)
+to obtain a level \(N\) representative. Thus \(g\) has signs \(\delta\).
+
+The Kronecker limit formula gives
+\(F(\tau,1)=-\log|u|/(2\pi)\) since the pole and the terms involving
+\(\log j\) cancel. The leading coefficient at \(W_Q\infty\) is
+\(\alpha_Q C(z)\) with \(C(z)=\prod_{p\mid M}(1+\alpha_p p^z)\).
+These coefficients express \(F\) as a sum of the cusp Eisenstein
+series. For real \(z>1\) the difference is square integrable with
+negative eigenvalue for the nonnegative Laplacian and hence zero.
+
+The positive Fourier coefficients of \(B_v\) are \(-24 b_n\), where
+\(b_n=\sum_{j\mid(n,M)}\beta_j j\sigma_1(n/j)\).
+Unfolding against \(B_v\overline g\) for large real \(z\) gives equal
+strips since \(\alpha_Q\beta_Q\delta_Q=1\). Their sum is
+\[
+ \int_{X_0(M)} F B_v\overline g\,dA
+  =-24\,2^{s+1}\frac{\Gamma(z+1)}{(4\pi)^{z+1}}
+     C(z)\sum_{n\ge1}\frac{b_n g_n}{n^{z+1}},
+\]
+where \(g_n\) is the \(n\)-th Fourier coefficient of \(g\).
+For \(Z=p^{-z-1}\) write \(P_p(Z)=1-a_p Z+pZ^2\), omitting
+the quadratic term for \(p\mid N\).
+At \(p\nmid M\), summing the difference of the series at \(pZ\)
+and \(Z\) for the divisor sum gives the factor
+\((1-p^2 Z^2)/(P_p(Z)P_p(pZ))\) of
+\(L(f,z)L(f,z+1)/\zeta(2z)\).
+At \(p\mid N\) the numerator becomes
+\(1+\beta_p a_p p Z=1-\alpha_p p^{-z}\), so including \(C(z)\)
+gives the relative factor
+\((1+\alpha_p p^z)(1-\alpha_p p^{-z})/(1-p^{-2z})=\alpha_p p^z\).
+Their product is \(-N^z\).
+At 2 one has \(b_{2^j}=1\) for all \(j\), so the local series
+is \((1+2Z)/P_2(Z)\). The relative factor is
+\[
+ (1-2^z)\frac{(1+2Z)P_2(2Z)}{1-4Z^2}
+   =-2^z P_2(2^{-z}),
+\]
+equal to \(-4\) at \(z=1\). Continuing to 1 gives
+\[
+ I_g=\int_{X_0(M)}\log|u|\,B_v\overline g\,dA
+   =\frac{72\cdot 2^{s+1}N}{\pi^3}L(f,1)L(f,2).
+\]
+The single degeneracy contributes \(I_f=I_g/2\) by \(W_2\),
+which inverts both units. This halves the integral, with no division
+of a symbol. Put \(\Phi=\phi\circ\mathrm{pr}\).
+Integration by parts, transfer and the bilinear relation give
+\[
+ -8\pi^2 c I_f
+ =\int_{X_0(M)}\eta((-1)^a u,v)\wedge\overline{\Phi^*\omega_E}
+ =-2\pi\Omega^+ R_E(T).
+\]
+Indeed the two terms of \(\eta\) contribute equally after integration
+by parts, with vanishing boundary by cusp decay. The regulator form
+is odd under conjugation, hence has zero real-cycle integral, and
+its peripheral periods vanish by the tame calculation. The sign
+in the first slot makes no contribution to this integral. Finally
+\(NL(f,2)=4\pi^2L'(E,0)\), proving the formula.
+\end{proof}
+
+For clarity, the two consequences of trivial residues used here have
+different coefficients. On a regular proper arithmetic model the
+rational class lifts by the coniveau spectral sequence for \(K\)-theory:
+after the tame differential the only possible obstruction lies in a
+subquotient of the sum of \(K_1\)'s of finite residue fields, hence is
+torsion. For the ordinary integral Galois class take the Kummer cup
+on a punctured curve and its Hochschild--Serre edge, then use localization.
+For a nonempty finite deleted set \(D\), the geometric boundary module
+\(\ker(\mathbb Z_\ell[\overline D](1)\to\mathbb Z_\ell(1))\)
+has no invariants and injects on first Galois cohomology into the
+full residue module because the degree quotient has no invariants.
+Trivial tame symbols therefore give a unique compact integral edge.
+One may transfer this edge on compact curves by functoriality,
+or remove branch values first. This argument makes no assertion of
+integral surjectivity from the arithmetic model.
+
+\subsection{Four exact central ratios}
+The following table fixes \(H/c\) without finding the optimal curve
+or its modular degree.
+\begin{equation}\label{eq:targettable}
+\begin{array}{r|r|r|rr|c|r}
+ k&N&t_0&A&B&L(f,1)/\Omega^+&H/c\\\hline
+ 23&1311&3&960&880&1/4&2304\\
+ 27&2139&23&2816&1408&3/4&6912\\
+ 35&42315&3&43008&18432&2&73728\\
+ 41&22755&3&19152&11520&2&36864
+\end{array}
+\end{equation}
+For a reproducible bound let \(J_0=\lfloor8\sqrt N\rfloor+1\).
+Splitting the Mellin integral at height \(1/\sqrt{2N}\) and applying
+Fricke to the lower part gives
+\[
+ L(f,1)=\sum_{q_0\in\{e^{-2\pi/\sqrt{2N}},e^{-2\pi\sqrt{2/N}}\}}
+ \left(\sum_{j=1}^{J_0}a_j q_0^j/j+\epsilon_{q_0}\right),
+ \qquad |\epsilon_{q_0}|\le \frac{2q_0^{J_0+1}}{1-q_0},
+\]
+using \(|a_j|\le2j\). The roots are \(0,-a_-^2,-a_+^2\)
+with \(a_\pm=(k\pm\sqrt{k^2-16})/2\). The real elliptic integral
+and one arithmetic-geometric mean step give
+\[
+ \Omega^+=\frac{2\pi}{\operatorname{AGM}(a_+,a_-)}
+ =\frac{4\pi}{k}\sum_{j\ge0}\frac{\binom{2j}{j}^2}{16^j}
+             (1-16/k^2)^j .
+\]
+Bound the sum from \(j=3k^2\) by its first term times \(k^2/16\).
+The direct point counts and ball arithmetic in
+\texttt{replay/target\_audit.py} put each ratio in an interval of width
+below \(2\cdot10^{-10}\) containing the displayed fraction.
+Its denominator divides \(4c\), so distinct possibilities are separated
+by at least \(652^{-2}\). This proves the four central ratios. The
+construction gives zero regulator when the central value vanishes.

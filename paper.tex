@@ -1,0 +1,167 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,
+ pdftitle={A unified candidate proof of four Mahler measure identities in Boyd's family},
+ pdfauthor={Huimin Zheng},pdfkeywords={Boyd conjecture, Mahler measure, elliptic curves, synthetic arithmetic cohomology, K2, elliptic regulator},pdfsubject={Mahler measure, elliptic regulators and synthetic arithmetic cohomology}]{hyperref}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Sel}{Sel}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\den}{den}
+\DeclareMathOperator{\coker}{coker}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+
+
+\title{\bfseries A unified candidate proof of four Mahler measure\\ identities in Boyd's family}
+\author{Huimin Zheng}
+\date{31 December 2026\\[2pt]\small\textsc{For independent review}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study four cases of Boyd's prediction for $P_k=k+x+x^{-1}+y+y^{-1}$ and $E_k:V^2=X(X^2+(k^2-8)X+16)$. For odd $k>4$ with positive root number, two modular units at twice the conductor give a single construction of a regulator proportional to $L'(E_k,0)$ when $L(E_k,1)$ is nonzero. We keep the integral trace throughout the denominator argument. For $k=23,27,35,41$ we give local calculations at two, residual cup certificates at three and rigorous real enclosures. Under the specified marked comparison, common section and two-table interpolation hypotheses from synthetic arithmetic cohomology, the regulator slope has denominator below $2^{28300}$. This yields $m(P_k)=L'(E_k,0)/d_k$ with $d_k=6,12,224,112$, respectively.
+\end{abstract}
+
+\noindent\textbf{Status and use of AI.}
+OpenAI Codex and its subagents developed the arguments, wrote the text and code,
+and performed internal checks. No part of the proof has been verified and
+understood by a human. There has been no external peer review or formal verification.
+The \href{https://github.com/huiminZheng-collab/boyd-mahler-four-identities}{companion repository}
+contains the calculations and transcripts.
+
+\section{Four ratios and one integral comparison}
+
+For a Laurent polynomial $P$ write $m(P)$ for the integral of $\log |P|$
+on the unit torus with probability Haar measure. We consider
+\[
+  P_k=k+x+x^{-1}+y+y^{-1},\qquad
+  E_k:\quad V^2=X\bigl(X^2+(k^2-8)X+16\bigr).
+\]
+Write $U_k$ for the part of $P_k=0$ in the two-dimensional torus,
+$\mu_k=m(P_k)$ and $L'_k=L'(E_k,0)$. The numerical predictions
+of Boyd \cite{Boyd} for this family appear also in Rogers
+\cite[Table~1]{Rogers}. We address four entries, in the normalization of
+that table. The congruences studied in \cite{Rogers} are not inputs here.
+
+\begin{theorem}\label{thm:main}
+For each row assume Hypotheses~\ref{hyp:marks}, \ref{hyp:wire}
+and~\ref{hyp:tables} below for the indicated curve and the tower
+constructed from it. Then $\mu_k=L'_k/d_k$ in that row.
+\[
+\begin{array}{r|r|r|l|r}
+ k & N & d_k & (k-4,k,k+4)& H_0\\\hline
+ 23& 1311 &6   &(19,23,3^3)&2304\\
+ 27& 2139 &12  &(23,3^3,31)&6912\\
+ 35& 42315&224 &(31,5\cdot7,3\cdot13)&73728\\
+ 41& 22755&112 &(37,41,3^2\cdot5)&36864
+\end{array}
+\]
+Here $N$ is the conductor. For the integral symbol $T$ constructed in
+Section~\ref{sec:target}, the slope $R_E(T)/\mu_k$ is rational
+with reduced denominator less than $2^{28300}$ under the same hypotheses.
+\end{theorem}
+
+The integer $H_0$ explains why we can treat these four cases together.
+On $E=E_k$ the coordinate symbol $\xi=\{x,y\}$ reads $\mu_k$, and our
+target reads $cH_0 L'_k$, with an integer $1\le c\le163$.
+The two symbols are kept at their original integral scales.
+This avoids finding a small modular quotient for each curve
+or dividing an integral class by the rather large factor $cH_0$.
+The auxiliary prime is always 2. It enters the regulator as an
+oldform calculation and enters the arithmetic of the source in a
+different way, through a divisibility test.
+
+The argument separates three questions. Sections~\ref{sec:target}--\ref{sec:three}
+construct the symbols, compute a Selmer dimension, and exhibit finite
+certificates. Sections~\ref{sec:marks} and~\ref{sec:height} isolate the
+comparison hypotheses and derive the height bound by adapting the
+conductor 231 and 195 arguments \cite{Z231,Z195}.
+Section~\ref{sec:real} supplies the real calculation independently.
+The earlier Mahler identities are never assumed. In particular the
+common diagram required here must be available for \emph{each} of
+the new towers. An application of the ordinary single-table estimate
+alone leaves a gap in the comparison.
+
+For clarity, if $A/n=H L'_k/\mu_k$ with $H=cH_0$ and $0<n<2^{28300}$,
+then the only integer we have to determine is
+\[
+              A-nHd_k=nHd_k\left(\frac{L'_k}{d_k\mu_k}-1\right).
+\]
+This will provide the final step even without determining $c$.
+\input{target}
+\input{two}
+\input{three}
+\input{comparison}
+\input{real}
+
+\begin{thebibliography}{99}
+\bibitem{Boyd}
+D.~W. Boyd, \emph{Mahler's measure and special values of \(L\)-functions},
+Experiment. Math. \textbf{7} (1998), 37--82.
+\href{https://emis.de/ft/51918\#page=17}{Table 1}.
+\bibitem{Rogers}
+M. Rogers, \emph{Predicting the rational numbers in Beilinson's conjecture for elliptic curves},
+\href{https://arxiv.org/abs/2612.29574v1}{arXiv:2612.29574v1} (2026).
+\bibitem{SAC1}
+OpenAI, \emph{Synthetic arithmetic cohomology I. Construction and Riemann--Roch},
+\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/paper.pdf}{25 December 2026, fixed PDF}, revision \texttt{0364b3e06d1c}.
+\bibitem{SAC2}
+OpenAI, \emph{Synthetic arithmetic cohomology II. Comparison to Galois cohomology},
+\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-II-Comparison-to-Galois-cohomology-December-25-2026/paper.pdf}{25 December 2026, fixed PDF}, revision \texttt{0364b3e06d1c}.
+\bibitem{SAC3}
+OpenAI, \emph{Synthetic arithmetic cohomology III. Periods, heights and regulators},
+\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-III-Periods-heights-and-regulators-December-25-2026/paper.pdf}{25 December 2026, fixed PDF}, revision \texttt{0364b3e06d1c}.
+\bibitem{SAC5}
+OpenAI, \emph{The strong Birch and Swinnerton-Dyer conjecture for elliptic curves over \(\Q\)},
+\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026/paper.pdf}{25 December 2026, fixed PDF}, revision \texttt{0364b3e06d1c}.
+\bibitem{DGJK}
+N.~Dummigan, V.~Golyshev, R.~de Jeu and M.~Kerr,
+\emph{The 2-part of the Bloch--Kato conjecture, and indivisibility results, for \(K_2\) of some elliptic curves},
+\href{https://arxiv.org/abs/2605.11100v1}{arXiv:2605.11100v1} (2026).
+\bibitem{Mellit}
+A.~Mellit, \emph{Elliptic dilogarithms and parallel lines},
+\href{https://arxiv.org/abs/1207.4722v1}{arXiv:1207.4722v1} (2012).
+
+\bibitem{Ces}
+K.~\v Cesnavi\v cius, \emph{The Manin constant in the semistable case},
+Compos. Math. \textbf{154} (2018), 1889--1920.
+\href{https://arxiv.org/abs/1703.02951v3}{arXiv:1703.02951v3}.
+\bibitem{DLNS}
+H.~B. Daniels, \'A.~Lozano-Robledo, F.~Najman and A.~V. Sutherland,
+\emph{Torsion subgroups of rational elliptic curves over the compositum of all cubic fields},
+\href{https://arxiv.org/abs/1509.00528v5}{arXiv:1509.00528v5}, Theorem 4.4.
+\bibitem{Z231}
+H.~Zheng, \emph{A candidate proof of Boyd's conductor 231 Mahler measure identity},
+\href{https://hexagonmath.org/2612.12488v1}{Hexagon 2612.12488v1} (2026).
+\href{https://github.com/huiminZheng-collab/boyd-conductor-231-mahler-measure/blob/109dc47f0628088b164ba26558394dc4a304343f/paper.pdf}{Fixed manuscript and calculations}, especially Sections 3--7 and Appendix A.
+\bibitem{Z195}
+H.~Zheng, \emph{A candidate proof of Boyd's conductor 195 Mahler measure identity},
+\href{https://hexagonmath.org/2612.12642v1}{Hexagon 2612.12642v1} (2026).
+\href{https://github.com/huiminZheng-collab/boyd-conductor-195-mahler-measure/blob/b1f81bd85744f2367f915b2b7a7d2dc6cf66473f/paper.pdf}{Fixed manuscript and calculations}.
+\end{thebibliography}
+\end{document}

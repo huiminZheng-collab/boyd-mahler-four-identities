@@ -1,0 +1,408 @@
+\section{The rational slope of the integral target}\label{sec:marks}
+
+Return to the fixed curve $E=E_k$ of a row in Theorem~\ref{thm:main}.
+Write $H=cH_0$ as in \eqref{eq:targettable}. Let
+$H_\ell=H^1(\mathbf Q,T_\ell E(1))$ and denote the ordinary compact
+integral edge of a symbol class $e$ by $z_{e,\ell}$. We use the following
+input from the comparison framework of synthetic arithmetic cohomology (SAC).
+
+\begin{hypothesis}[Compatibility of the three marks]\label{hyp:marks}
+Apply the positive sample $(E,1)$ of \cite[Definition 7.14]{SAC3}
+to the split mark $b$ and the marks of $\xi,T$.
+Use the local criterion \cite[Lemma 24.3]{SAC5}, the strict triangle
+\cite[(4.2) and p.~409]{SAC3} and the real comparison of
+\cite[\S84.2]{SAC3} with the following normalizations.
+Forgetting the lift sends the symbol columns to the ordinary Kummer
+edges tensored with $\mathbf Q_\ell$ and kills $b$. The strict kernel
+of forgetting is the invariant real-place line modulo global invariants.
+With the split column first, both real determinants are the
+oriented regulators of Section~\ref{sec:target} times the same nonzero factor.
+For these marks and fixed invariant rational Betti lifts assume
+the common rational relation statement of \cite[Corollary 86.5]{SAC3}.
+\end{hypothesis}
+
+\begin{proposition}\label{prop:den}
+Under Hypothesis~\ref{hyp:marks} the number $\rho=HL'_k/\mu_k$ is
+rational. Write $\rho=A/n$ in lowest terms with $n>0$. Then
+\[
+         (n,6)=1,\qquad z_\xi\bmod n=0.
+\]
+The second assertion means that for every $\ell^e\Vert n$ the
+ordinary class vanishes on reduction to $E[\ell^e](1)$.
+\end{proposition}
+\begin{proof}
+The two rational model extensions in Section~\ref{sec:target}
+supply the finite conditions in the stated criterion. Choose invariant
+Betti lifts by averaging under conjugation. Whenever an extension is
+pushed out by an integer to form its mark, use the same integer in all
+its realizations and divide back in the rational columns.
+Section~\ref{sec:two} gives ordinary finite dimension one at 2.
+Good Frobenius excludes global invariants of $V_2E(1)$ and complex
+conjugation has a one-dimensional fixed subspace. The strict group at
+two thus has dimension two.
+
+There is a nonzero strict relation among the three columns over
+$\mathbf Q_2$. By the common relation statement, the kernel at every
+prime is obtained from a single rational subspace by extension of scalars,
+and each member of that subspace is a real period relation.
+The subspace is nonzero. In a nonzero rational relation the coefficient
+of $T$ is nonzero, since the determinant for $\xi$ is a nonzero
+multiple of $\mu_k>0$. Normalize the coefficient of $T$ to one.
+Taking determinants against $b$ gives $-\rho$ for the coefficient
+of $\xi$. Hence $\rho\in\mathbf Q$. Forgetting the lift gives
+\[
+              n z_{T,\ell}=A z_{\xi,\ell}
+                 \quad\text{in }H_\ell\otimes\mathbf Q_\ell .
+\]
+For $\ell=2$ this equality holds after passage to the torsion-free
+quotient. Primitivity there rules out an even $n$. At odd primes
+Proposition~\ref{prop:residual-four} gives the equality integrally.
+Its mod-three test rules out $3\mid n$. At any remaining prime power
+of $n$, $A$ is a unit, which proves the reduction assertion.
+\end{proof}
+
+\section{Comparison on the same two tables}\label{sec:height}
+
+We specify the use of the height argument of
+\cite[\S\S4--7]{Z231}. The transfer to conductor 195 in
+\cite[\S5]{Z195} had a different target. Here the modulus is formed
+from the denominator of the \emph{integral target slope} itself.
+A change to the denominator of $L'_k/\mu_k$ at this stage would lose
+the conclusion of Proposition~\ref{prop:den} at divisors of $H$.
+
+\subsection{Basis and tower}
+Write $X_0=\log_2 n$, suppose $X_0\ge28300$, and set
+\[
+ j=\lceil\log_3 n\rceil,\qquad m=3^j n,\qquad L=\lfloor n/4\rfloor,
+ \qquad D=\lceil\log_2m\rceil,\quad u=\lceil\log_2D\rceil,\quad t=2^u .
+\]
+Thus $u\ge16$, $D\le t$ and $D<2X_0+3$. Use the rectangular torus
+of the pointed twist of Section~\ref{sec:three}. All four punctures
+are on the identity component and form a cyclic group of order four.
+Take the horizontal circle at mid-height and a vertical circle in
+each of the four gaps, one through $o$. Each complementary rectangle
+contains one puncture. Use the horizontal generator and the four
+vertical generators obtained by paths in a tree along the horizontal
+circle, with a common half-vertical access path. Conjugation fixes
+the horizontal circle pointwise, reverses the verticals, and changes
+the common path by one vertical loop. The conjugates have word length
+at most three.
+
+For a real unit among $x,y,x+y$ the horizontal winding vanishes by
+conjugation. The vertical winding jumps by its orders and has mean
+zero by integrating the horizontal derivative of the logarithmic
+absolute value around the torus. This derivative is locally integrable
+at a puncture. The range has length at most two by the peripheral matrix.
+Since each gap has positive length, the nonconstant integer row
+therefore has entries in $\{-1,0,1\}$. In the notation of
+Section~\ref{sec:three}, choose $a_i b_j=\pm1$ (here $i,j$ are loop
+indices). Then
+\[
+                 1,\quad\gamma_1,\ldots,\gamma_5,\quad
+                 \gamma_i\gamma_j
+\]
+form an integral basis. Subtracting $\gamma_i+\gamma_j-1$ from
+the last element gives a generator of degree two. In coordinates
+by degrees an inverse letter contributes at most one to the last
+entry and each cross term contributes at most one. A conjugated
+generator thus has last entry bounded by six. For the product column
+the $f$-row is bounded by $6+6+2$. This gives the conservative
+row-sum bound 122 in either the loop or degree basis for the output
+change of Section~\ref{sec:three}. All six nonconstant loops have
+nontrivial reduction at three, even when $i=j$.
+
+The low cover at modulus three has degree $729$ and inertia of
+order three at each of the four punctures. Riemann--Hurwitz gives
+genus $973$ and the pencil $x$ has degree $d_0=1458$.
+Complete the modulus-$m$ path cover after adjoining $\sqrt{x-2}$.
+There are simple zeros above $2$ on the unramified part, so the
+double cover is connected. It is unramified at $o$. Its degree
+over the low cover is $h=2(m/3)^6$. For each nonconstant loop take
+a separate pencil factor. The two tables $I,J'$ in that factor
+are the lifts of $o$ over the identity and the chosen loop at
+level three. Each contains $h$ points. The two signs of the last
+square root give partners with the same path label.
+
+\subsection{Precise use of the section estimates}
+Use the finite section diagrams, pole profiles and entropy of
+\cite[Definition 4.2]{Z231}, over $\mathbf Q(i)$ with the indicated
+new pointed twist. A wire here is the arithmetic section group for
+one chosen profile. Its width is normalized so a unit-width box
+of side $S$ at modulus $q$ has capacity $\log_2\min(S,q)$ in bits
+relative to zero. Fix all finite data, including a splitting level
+for all points and actions, before allowing the section parameter
+$K$ to grow through sufficiently divisible integers. Put
+\[
+ c_0=t^{-2},\quad w=2^{-250}t^{-2},\quad \epsilon=t^{-4},
+ \quad\eta_0=\epsilon/20000,\quad M_0=2^{1460}t^{14}.
+\]
+Use the remaining scales of \cite[\S5]{Z231} unchanged. On the
+completed cover use $(x^*\mathcal O(1))^{Kw/d_0}$, of section
+dimension $hKw+O_C(1)$, with affine frame and parameter $z=x-1$.
+A rate $r$ bounds a norm by $\exp(Kr+o(K))$ with finite data fixed.
+
+\begin{hypothesis}[Common section diagram]\label{hyp:wire}
+Use Hypothesis 4.1 of \cite{Z231} for these six independent factors
+on one distinguished axis of the saturated site of
+\cite[\S30.1]{SAC2}, all other axes at reference width.
+In particular the capacity, bounded and integral splitting, exact
+finite coefficient and transfer rules of
+\cite[\S54]{SAC1} and \cite[\S\S2,9]{SAC2} apply in this one diagram
+for every divisor of $m$, including narrow profile inclusions,
+global jet kernels and their quotients. Assume the pencil and reading
+comparisons of \cite[Corollary 12.3]{SAC3} and
+\cite[\S30]{SAC2} and the approximation of the modified local
+levels by global tests as in \cite[pp.~209, 212--213]{SAC2} on
+the same diagram, including pullbacks. In a single-factor estimate
+the other factors are spectators.
+\end{hypothesis}
+
+\begin{hypothesis}[Joint interpolation]\label{hyp:tables}
+Use Hypothesis 5.1 of \cite{Z231} on the above pairs of tables in
+every sector with its embedding $\sigma$. More precisely require
+the following estimates.
+\begin{enumerate}
+\item At depth at most $3w$ the forward Taylor rates are at most
+$5w$ at infinity and have common nonnegative finite bounds of sum
+at most $3w(\log308+18\log m)$, with natural logarithms.
+\item For nonnegative depths summing to $2w$ on each partner pair,
+the stack in orthonormal coordinates has an invertible block of
+inverse rate $2^{220}w$, up to bounded rank on either side.
+\item There is a partition into patches common to the two tables.
+For any binary colouring of the patches, the polynomial model has
+a test subspace for each colour with rate at most $-20000$ on
+all its orthonormal readings on both tables at depth $2w$.
+The sum of the two limiting relative codimensions is at most
+$1+2\eta_0$.
+\item In the same patch write
+$\sigma(\gamma_i)=\rho_*\alpha_i$ on $I$ and
+$\sigma(\gamma_j)=\rho_*\beta_j$ on $J'$ with the same reference
+loop. In integral representatives the inverse-loop column of
+$\alpha_i$ has constant one and entries of size $<M_0^r$ in positive
+degree $r$. Right multiplication by $\beta_j$ has identity diagonal
+blocks, no degree decrease and entries $<M_0^{r-s}$ from degree
+$s$ to $r>s$ in absolute value.
+\end{enumerate}
+\end{hypothesis}
+
+These are transfer hypotheses. The stated application at coincident
+endpoints and mixed modulus does not follow just by citing
+\cite[Theorem 82.3]{SAC3}, whose approximation uses dyadic scales.
+We detail below the checks on the changes of curve and the specific
+use of the common diagram.
+
+\subsection{What changes with the curve}
+With $\delta=k(k+4)$ as in Section~\ref{sec:three}, the local expansions are
+\[
+ s^2=1+\frac{2(k+2)z^2}{\delta(1+z)}
+         +\frac{z^4}{\delta(1+z)^2},\qquad x-2=-(1-z).
+\]
+Over completed algebraic closures take open radii $r_2=1/4$ and
+$r_p=p^{-v_p(\delta)/2}$ for odd $p$. On each smaller closed disc
+the perturbations have norm below one, and below $1/4$ at 2.
+Thus one may take both square roots there. Half-integral valuations
+are legitimate over $\mathbf C_p$. The initial product of inverse
+radii is $4\sqrt\delta\le4\sqrt{1845}<172$. The intermediate path
+group is nilpotent. In a tower of prime cyclic steps the loss on
+each step of degree $p$ at $p$ is at most a factor $p^3$ in inverse
+radius by the unit argument of \cite[p.~90]{SAC3}. The other steps
+are free at $p$. This gives sufficient radii $r_p p^{-18v_p(m)}$.
+The frame has unit Gauss bound on these discs. This checks the
+radii for the finite forward estimate, with room in 308.
+
+Write $Y=\sqrt\delta\,xs$ and
+$Y^2=(x^2+(k-2)x+1)(x^2+(k+2)x+1)$.
+The positive arc from $0$ to $\infty$ joins adjacent corners, with
+midpoint $o$ by inversion. It gives a quarter of the real period.
+On $0\le x\le1$ use
+$1+(k-2)x\le Y\le 1+(k+3)x$. Consequently
+\[
+ \frac{8\log(k+4)}{k+3}\le\Omega^+=8\int_0^1\frac{dx}{Y}
+ \le \frac{8\log(k-1)}{k-2}.
+\]
+In particular $0.68<\Omega^+<1.18$ for these four curves.
+The two closest negative roots to zero have absolute values below
+$1/20$. On the interval between them the distances to the other
+two roots are between $20$ and $44$. The arcsine integral gives
+$2\pi/44<\Omega^-<2\pi/20$, and the aspect ratio is between
+$2^{-6}$ and $2^6$. In the flat coordinate $dx/(\Omega^+Y)$
+the spherical speed of $x$ is bounded by $\Omega^+(k+4)/2<27$.
+For $|z|\le3/8$ use $|x+1/x-2|\le9/40$ to obtain $|Y|>2$.
+The radial length is less than $3/(8\cdot0.68\cdot2)<1$.
+The bounds $2^8,2^{20}$ on the first two flat derivatives follow
+from $|x|\le11/8$ and $x''=(\Omega^+)^2(Y^2)'/2$.
+
+Thus the graph, disc and derivative bounds used in
+\cite[Appendix A]{Z231} are available without a lower bound of one
+on the real period. Apart from the partner branch at $z=1$, the finite
+branch values and finite punctures in this coordinate are at or to the
+left of $-1$. The same 72-step Harnack comparison applies to the
+partner path. In its positivity check between scaled radii $1/2$ and
+1, subtract the logarithmic singularity first. The maximum principle
+on the regular part gives the boundary upper bound plus $\log 2$ for
+the full potential there. The factor remains $3^{72}<2^{115}$.
+These estimates address the dependence on $k$. They do not supply
+the simultaneous subspaces of Hypothesis~\ref{hyp:tables}.
+
+\subsection{The two entropy inequalities}
+The following argument spells out the use of
+\cite[Sections 4--7]{Z231}. At modulus $m$ start with seven scalar
+coordinates in a section of width one. Include them into the
+duration-144 section with archimedean pole zero and finite mass
+144 over 2. Apply the sector action on the path algebra, then the
+output change in Section~\ref{sec:three}. Require the output
+coordinates to lie in boxes of side $L$ both on the long slots and
+on restriction to duration one. Write $\mathcal E$ for the capacity
+of this constrained image in bits. Inverting on the short slots
+recovers the input. All costs use capacity relative to the zero section
+as in \cite[Definition 2.3]{SAC2}. In particular one may set an
+observation to zero at cost at most the capacity of its image.
+These boxes consist of label classes. A constant label represents
+zero, so reflection in the midpoint represents negation. Reduction
+to a divisor $q\ge L$ has trivial zero fibre on a box of side $L$.
+
+\begin{proposition}\label{prop:contradiction}
+With the preceding hypotheses and $X_0\ge28300$ one has
+\[
+ X_0-8<7\log_2 L-\mathcal E\le6(2920+112u)+12 .
+\]
+\end{proposition}
+\begin{proof}
+\emph{Upper bound on capacity.}
+Take two copies. Set the augmentation and windings of the first
+short output to zero at cost $4\log_2 L$. They are a stable quotient,
+so the first input now satisfies the restriction of
+Section~\ref{sec:three}. Read the sum of the indicated rows on the long
+slots. Project to the five groups of sectors, each of width
+$144/144=1$. The reading of the five scalars is injective there modulo
+three. Each constant row vanishing on its group lowers the pole of
+its scalar section by mass one, leaving zero width. The five rows
+are independent. Exactness on the coefficient filtration gives
+injectivity modulo $3^j$.
+
+An integer lift of the sum has radius at most $2(L-1)$.
+Use \cite[Lemma 9.13]{SAC2} with splitting modulus $n$,
+taking the first pole decrement on the complementary sectors.
+The projected component of width five can be kept at radius
+strictly below $n$ at cost at most
+$5\log_2(n/(n-2(L-1)))\le5$. Its reduction modulo $n$ can now
+be killed at cost $3X_0$ by the three-scalar factorization.
+The ball law forces the integer component to vanish. This is
+the step allowing passage to $3^j$. Injectivity kills the five
+scalar inputs modulo $3^j$. Stability of the zero space on the
+first copy and of the compact kernel on the second gives zero on
+the five short outputs at that modulus. As $L<3^j$, they vanish
+modulo $m$. The remaining five short outputs cost $5\log_2L$.
+Thus $2\mathcal E\le9\log_2L+3X_0+5$. The first inequality follows
+from $n/L\le67/16<2^{11/5}$.
+
+\emph{Lower bound on capacity.}
+For precision we track the losses of the two prescriptions.
+Put
+\[
+ \kappa=(23+54\log m)w,\quad a_*=2(5+2^{220})w,\qquad
+ S=\left\lfloor L/(M_0^2 t^{84})\right\rfloor .
+\]
+By the global reading argument of \cite[\S5]{Z231}, on either
+table the jet map at depth $w$ is injective with cokernel length
+at most $\kappa$. Simultaneous vanishing leaves a degree-zero
+line bundle with bounded section dimension. Each block has limiting
+fraction $1/h$, so the excess after summing the blocks is bounded by
+$5w+3w(\log308+18\log m)$. Locally the reconstruction rate is at most
+$(5+2^{220})w$. Select one point in each partner pair. Intersecting
+two selections that differ away from the desired pair isolates
+a singleton. The resulting local projectors (masks) on subsets
+of a table cost pole increase $a_*$ by \cite[Proposition 30.6]{SAC2}.
+For the same union of patches the difference of masks on the two
+tables has image length at most $\epsilon$ through duration 200.
+Indeed the single-table alternative in \cite[Lemma 30.8]{SAC2}
+applies to the two partitions into individual points, with
+\[
+ \frac{200+2a_*}{20000}+\frac12<1,\qquad
+ 2\eta_0(200+a_*)<\epsilon.
+\]
+The sector weights sum to one. Here $D\kappa<55\cdot2^{-250}$
+since $D\le t$ and $\log m\le D$, while $a_*<c_0$.
+Only the local pole estimate is compared with $c_0$.
+
+Take a constant input of width one and side $\lfloor L/2\rfloor$
+and six inputs of width $1-8c_0$ and side $S$ at pole $-8c_0$.
+These sides are positive since $\log_2 L>X_0-3$,
+$\log_2(M_0^2t^{84})=2920+112u$ and $X_0>2^{u-2}-3/2$.
+For each nonconstant column prescribe first multiplication of its
+input by $\gamma_i^{-1}$ in the jets of $I$, then right multiplication
+of the intermediate vector by $\gamma_j$ in the jets of $J'$.
+Global existence costs at most $2\cdot7^2D\kappa$ bits.
+The constant vector and the sum of final vectors give the raw input
+to the encoding above. If the encoded sum vanishes, reduce first
+modulo three. The table labels are constant at that level on each
+table. The two injections now give the chosen basis columns, so their
+coefficients vanish at three, including the narrower inputs. The
+intermediate and final vectors vanish as well. At each $3\mid q\mid m$
+apply the coefficient sequence
+\[
+ 0\longrightarrow\mathbf Z/(q/3)\xrightarrow{\ \cdot3\ }
+ \mathbf Z/q\longrightarrow\mathbf Z/3\longrightarrow0
+\]
+to all these sections and jet quotients on the \emph{same} tables.
+This divides the entire system by three. Induction gives zero
+modulo $3^j$ and the sides recover zero modulo $m$.
+
+It remains to enforce the box bounds. In one patch let
+$P(v)=\sigma^{-1}(v\rho_*^{-1})$, $P^{-1}(v)=\sigma(v)\rho_*$,
+$a_i=\alpha_i^{-1}$ and $b_j(v)=v\beta_j$. Subscripts $I,J'$
+on matrices denote their implementations by local masks. With
+$\tau$ the pole increase, the encoded operator before the fixed
+output change is
+\[
+ b_{J'}P^{-1}_{J'}P_I a_I
+ =\tau_{2a_*} b_{J'}a_I+
+ b_{J'}P^{-1}_{J'}(P_I-P_{J'})a_I .
+\]
+This uses only multiplication of masks on one table at a time.
+Each of the $D$ bits of an entry of $P$ selects a union of patches.
+Thus removing the error on all columns costs at most
+$7^3D^2\epsilon\le343/t^2$ bits. Total pole increase $4a_*$
+fits the allowance $8c_0$.
+
+For the remaining relative operations use the bounded splitting
+argument of \cite[\S6]{Z231}. We recall its constants because
+a bound with an unspecified multiplicative constant would change
+the final test. For one mask take auxiliary width $256t^5$.
+Shortening the depth fraction by $2/t^5$ absorbs the slot duration,
+since $(144+c_0)/(256t^5)<2/t^5$. The two-cut construction of
+\cite[pp.~212--213]{SAC2} thus has ambiguity length at most
+$2(144+c_0)/t^5$ after restoring the depths. Approximate the
+cuts by global tests at fixed modulus as in Hypothesis~\ref{hyp:wire}.
+For a splitting of side $S'$ into side $t^{10}S'$, omitting an
+end interval of size at most $S'-1$ in each bin, including a
+possible short final bin, loses fraction at most $2t^{-10}$.
+When the side exceeds the modulus the bound is automatic.
+Using \cite[Proposition 54.12]{SAC1} for two splittings and charging
+the ambiguity gives cost at most $3072t^{-5}+290t^{-4}<t^{-3}$,
+with side factor $t^{20}$. An ordinary change of representative
+uses one splitting and factor $t^{10}$.
+
+Along a route of degrees $0,i,r$, the coefficient bounds multiply
+to $M_0^i M_0^{r-i}=M_0^r$ with $r\le2$.
+Use positive and negative binary expansions. Each layer sums at
+most seven terms and there are at most four further ordinary
+splittings, including the shortening. By the row bound, the
+six columns together have side at most
+$6\cdot14^2\cdot122 M_0^2 t^{80} S\le L/2$ at both durations.
+The constant fits the remaining side. The operation count is at most
+$4(1460+14u)\cdot7\cdot56+4\cdot49<2^{26}u$.
+The total cost is below
+\[
+             5390\cdot2^{-250}+343/t^2+2^{26}u/t^3<1.
+\]
+The zero-fibre argument therefore gives
+$\mathcal E\ge\log_2\lfloor L/2\rfloor+6(1-8c_0)\log_2 S-1$.
+Each floor costs at most one bit and $48c_0D<1$.
+This proves the asserted upper bound on the loss.
+\end{proof}
+
+For $u=16$ the two bounds require a loss greater than $28292$
+and at most $28284$. For $u\ge17$ use $X_0>2^{u-2}-3/2$.
+At 17 this already contradicts the upper bound, and its lower
+bound increases by more than 672 at each step. Thus $n<2^{28300}$.

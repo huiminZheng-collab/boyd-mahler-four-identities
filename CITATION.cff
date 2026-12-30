@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Please cite the manuscript below and identify the commit for any computational checks."
+type: software
+title: "Computational checks for four Mahler measure identities in Boyd's family"
+authors:
+  - family-names: Zheng
+    given-names: Huimin
+repository-code: "https://github.com/huiminZheng-collab/boyd-mahler-four-identities"
+keywords:
+  - Mahler measure
+  - Boyd conjectures
+  - elliptic regulators
+  - modular units
+  - K2
+  - synthetic arithmetic cohomology
+  - interval arithmetic
+preferred-citation:
+  type: unpublished
+  authors:
+    - family-names: Zheng
+      given-names: Huimin
+  title: "A unified candidate proof of four Mahler measure identities in Boyd's family"
+  year: 2026
+  notes: "Candidate proof for independent review, subject to Hypotheses 5.1, 6.1 and 6.2"
+  url: "https://github.com/huiminZheng-collab/boyd-mahler-four-identities/blob/main/paper.pdf"

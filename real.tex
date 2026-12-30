@@ -1,0 +1,107 @@
+\section{The real enclosures and the integer test}\label{sec:real}
+
+We give truncation and rounding details. None of the estimates in this
+section up to the final integer test uses Hypotheses~\ref{hyp:marks}--\ref{hyp:tables}.
+
+\begin{proposition}\label{prop:interval}
+For the data in Theorem~\ref{thm:main},
+$|L'_k/(d_k\mu_k)-1|<10^{-P}$ with $P$ as in the table below.
+\[
+\begin{array}{r|rr|rr|rr}
+ k&P&C&M&J&b&P-b\\\hline
+ 23&8600&8& 5338938&2491&8526&74\\
+ 27&8600&8& 8710898&2491&8527&73\\
+ 35&8560&1&21440672&19838&8529&31\\
+ 41&8560&1&11529777&19838&8528&32
+\end{array}
+\]
+Here $b$ is the number of decimal digits in $2^{28300}\cdot163H_0d_k$.
+\end{proposition}
+
+\begin{proof}
+For $k>4$ expand the logarithm uniformly and take the constant term.
+Odd powers vanish, and the $2j$-th moment of $x+1/x+y+1/y$
+is $\binom{2j}{j}^2$ by Vandermonde's identity. With $r=16/k^2$ and
+$B=P+1$ we get
+\[
+ \left|\mu_k-\log k+\sum_{j=1}^B
+ \frac{\binom{2j}{j}^2}{2j k^{2j}}\right|
+ \le \frac{r^{B+1}}{2(B+1)(1-r)}.
+\]
+For the derivative use the completed Mellin integral at zero.
+The residue of $\Gamma(s)$ there is one and $L(E,0)=0$. If
+$F(t)=f(it/(2\pi))$ and $a=4\pi^2/N$, Fricke gives
+$F(t)=a\,t^{-2}F(a/t)$ with the positive sign in these cases.
+Split $\int_0^\infty F(t)\,dt/t$ at $C$, inverting the lower part.
+With $\beta=a/C$, $q=e^{-\beta}$, this gives
+\[
+ L'_k=\frac{N}{4\pi^2}\sum_{j\ge1}\frac{a_j(1+j\beta)q^j}{j^2}
+       +\sum_{j\ge1}a_j E_1(Cj),\qquad E_1(z)=\int_z^\infty e^{-t}\frac{dt}{t}.
+\]
+Indeed $a^{-1}\int_\beta^\infty t e^{-jt}\,dt$
+gives the first kernel. The Hasse bound and Euler factors give
+$|a_j|\le \tau(j)\sqrt{j}\le2j$. Thus the two tails beyond
+$M$ and $J$, respectively, are bounded by
+\[
+ \frac{N}{2\pi^2}\left(\beta+\frac1{M+1}\right)
+              \frac{q^{M+1}}{1-q},\qquad
+ \frac{2e^{-C(J+1)}}{C(1-e^{-C})}.
+\]
+
+The calculation in \texttt{replay/extend\_interval.py} and
+\texttt{replay/many\_interval.py} uses PARI/GP for the Euler coefficients
+of the integral model in Section~\ref{sec:target}. It checks conductor,
+sign, all composite recurrences, all coefficient bounds and the point
+counts at primes through 127. The large-prime traces in the long
+runs use PARI's elliptic curve implementation. Real operations use
+Arb balls via python-flint. In the second sum use
+\[
+ E_1(z)=z\,{}_2F_2(1,1;2,2;-z)-\log z-\gamma
+\]
+with extra working precision increasing with $z$. The two curves in
+each pair share these evaluations. Serialized balls retain their radii.
+
+For the first sum put $Q=10^{P+28}$ and $R=\lfloor\sqrt M\rfloor+1$.
+For each $1\le h\le R$ take integers $u_h,v_h$ within two of
+$Qq^h,Q\beta q^h$ respectively, verified with balls. For $j=lR+h$ use
+\[
+ \left\lfloor \frac{a_j(u_h+jv_h)}{j^2}\right\rfloor
+\]
+inside block $l$ and combine the blocks by Horner evaluation at $q^R$.
+Before the factor $q^{lR}$ the scaled error per term is at most
+$1+2j(2+2j)/j^2\le9$. Add radius $9M$ before division by $Q$ and
+multiplication by $N/(4\pi^2)$. With the displayed tails included,
+upper bounds for the absolute relative errors are, in table order,
+\[
+       9\cdot10^{-8621},\quad 2\cdot10^{-8620},\quad
+       3\cdot10^{-8580},\quad 2\cdot10^{-8580}.
+\]
+The assertions in the programs test the unrounded enclosures against
+$10^{-P}$. The transcripts are included with the code.
+\end{proof}
+
+\paragraph{Independent short check.}
+For $l=160$ average $\log P_k$ on a pair of $l$-th roots of unity.
+All powers of degree below $l$ have the same constant term on this
+grid and on the continuous torus. The error is at most
+$2(4/k)^l/(l(1-4/k))$. For fixed $x$ the product over $y$ is
+$U_l-2(-1)^l$ with $U_0=2$, $U_1=k+x+1/x$,
+$U_{j+1}=U_1U_j-U_{j-1}$. This follows by writing $U_1=r+r^{-1}$
+and factoring $U_1+y+y^{-1}$. The script
+\texttt{replay/grid\_check.py} compares the grid to the Mellin
+formula with $C=1/32$, $M=\lceil N/4\rceil$, $J=9216$, direct
+point counts and the upper incomplete gamma function. It obtains
+a relative error below $10^{-110}$ for each row. This checks the
+implementation at low precision and shares the functional equation
+and ball arithmetic with the long calculation.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Propositions~\ref{prop:den} and~\ref{prop:contradiction} and
+the contradiction following the latter, $n<2^{28300}$.
+Now $0<H\le163 H_0$. Proposition~\ref{prop:interval} gives
+\[
+ |A-nHd_k|<2^{28300}\cdot163H_0d_k\,10^{-P}<10^{b-P}<1 .
+\]
+The difference is an integer. Thus $A=nHd_k$, which gives
+$L'_k=d_k\mu_k$ after cancelling the nonzero $H$.
+\end{proof}

@@ -1,0 +1,233 @@
+\section{Residual certificates and the two reductions}\label{sec:three}
+
+We give a finite test for all four curves. The construction of
+\cite[\S2]{Z231} and \cite[\S4]{Z195} used split points on a cyclic
+cover. Three of the new tests use a single closed point of degree two.
+Throughout this section $x,y$ denote the original units on $U=U_k$,
+$E=E_k$, and $\xi=\{x,y\}$. We take $z_{\xi,\ell}$ in the ordinary
+integral normalization, with restriction to the open curve given by
+the edge of the cup of the two units.
+
+\begin{proposition}\label{prop:residual-four}
+For $k=23,27,35,41$, the class $z_{\xi,3}$ is nonzero in
+$H^1(\mathbf Q,E[3](1))$ after reduction. For every odd prime $\ell$,
+$H^1(\mathbf Q,T_\ell E(1))$ has no torsion.
+\end{proposition}
+
+\begin{proof}
+The odd torsion test uses the good Frobenius determinant
+$\det(1-\mathrm{Frob}_q\mid T_\ell E(1))=1-qa_q+q^3$ for $q\ne\ell$.
+At $q=2$ this is $11$. For $\ell=11$ use $q=5$ for the first two
+curves and $q=19$ for the last two. Counting on the integral model gives
+$a_5=-2$ and $a_{19}=4$ in the respective pairs, yielding $136$ and
+$6784$, both prime to $11$. Thus $E[\ell](1)$ has no global invariants.
+The long exact sequence for multiplication by $\ell$ gives the assertion.
+
+For the mod-three test work at a good prime $p\equiv1\bmod3$ with
+a primitive cube root $\omega$ in $\mathbf F_p$. Use
+$\pi:\widetilde U\to U$ defined by $s^3=x$ and let
+\[
+ \sigma(s,y)=(\omega s,y),\qquad \iota(s,y)=(1/s,y),\qquad v=s+s^{-1}.
+\]
+For $k\ne35$ in the table let $d^2=D$ and $Q=P^{(p)}$, the Frobenius
+conjugate. For $k=35$ take $Q=(39,29)$. The points in the table
+are in $(s,y)$ coordinates.
+\[
+\begin{array}{r|rrr|l|r}
+k&p&D&\omega&P&A(t)\\\hline
+23&31&3&5&(1+2d,28+22d)&11-5t\\
+27&157&2&12&(9+10d,46+16d)&30-t\\
+35&61&-&13&(15,33)&35-t\\
+41&109&2&45&(27+10d,76+72d)&36+64t
+\end{array}
+\]
+Set $Z=[P]+[Q]$. Let $B,C$ be the monic quadratics with roots the
+$v$-values of $Z,\sigma_* Z$, respectively. To find the auxiliary
+linear polynomial, impose
+\[
+ A(v(P))=-1/y(P),\qquad A(v(\sigma P))=-y(P).
+\]
+For a quadratic point one only has to check that the coefficients
+lie in $\mathbf F_p$, which gives the equations at $Q$ as well.
+In the split case one checks the two points separately.
+Substitution gives these equations, four distinct roots avoiding
+$\pm2$, and $y(P)^2,y(Q)^2\ne1$. Hence for $A(t)=a+bt$,
+\[
+ (y+A(v))(y^{-1}+A(v))=A(v)^2-(v^3-3v+k)A(v)+1=-bB(v)C(v).
+\]
+On $\widetilde U$ the function $h=(y+A(v))/B(v)$ has simple poles
+on $Z$ and its $\iota$-image, with simple zeros on $\sigma_*Z$ and
+its $\iota$-image. Indeed the numerator cancels the other $y$-branch
+at each root of $B$. Using $\sigma\iota\sigma=\iota$ gives
+\[
+ D_0=(1-\iota_*\sigma_*)Z,\qquad
+ \operatorname{div}_{\widetilde U}(h)=(\sigma_*-1)D_0.
+\]
+The cover is totally ramified over each corner because $x$ has
+order $\pm1$. At each end $s=0,\infty$, the two $y$-orders are
+$3,-3$ and the matching $h$-orders are $1,-1$. Consequently
+$\operatorname{Nm}_\pi(h)/y$ is constant. On the pole branch at
+$s=\infty$ one has $y\sim-s^3$ and $h\sim-s$. The product of
+the three conjugate leading terms is $-s^3$, proving
+$\operatorname{Nm}_\pi(h)=y$.
+
+We need to detect the cup even though its Brauer image vanishes.
+On $\mathcal V=\pi_*\mathcal O_{\widetilde U}(D_0)$ let $T$ be
+multiplication by $s$ and $S=h(\sigma^{-1})^*$. The divisor formula
+makes $S$ a bundle automorphism, and
+\[
+ T^3=x,\qquad S^3=y,\qquad ST=\omega^{-1}TS.
+\]
+After choosing cube roots of $x,y$ on an \'etale cover, normalize
+the operators by those roots. Locally a frame formed by translating
+a generator of the first eigenline puts them in the form
+$A_0=\operatorname{diag}(1,\omega,\omega^2)$ and $B_0 e_j=e_{j+1}$
+with indices modulo three. They generate the matrix algebra.
+For changes of roots by $(\omega^i,\omega^j)$ the transition is
+therefore projectively represented by $A_0^jB_0^{-i}\in\mathrm{SL}_3$.
+Two such lifts have scalar discrepancy $\omega^{ij'}$, giving
+the cup of the two Kummer classes after identifying twists via
+$\omega$. Normalizing the actual frame transitions by cube roots
+of their determinants computes the same obstruction, up to sign,
+as the Kummer class of $\det\mathcal V$. Since
+$1,s,s^2$ trivialize $\pi_*\mathcal O_{\widetilde U}$, this
+determinant is $\mathcal O_U(\pi_*D_0)$.
+
+Use $\Phi(x,y)=(-4xy,4(x-y)(1+xy))$ and let
+$L(s,y)=\Phi(s^3,y)-\Phi(s^{-3},y)$ in the elliptic group.
+Thus the degree-zero class on the completion is $R=L(P)+L(Q)$.
+The following checks take only finite arithmetic. The column
+$M=\#E(\mathbf F_p)$ can be obtained as
+$1+p+\sum_{t\in\mathbf F_p}(\frac{t(t^2+(k^2-8)t+16)}{p})$.
+\[
+\begin{array}{r|rr|r|r|r}
+ k&B(t)&C(t)&R&M&[M/3]R\\\hline
+23&t^2+t+26&t^2+3t+4&(10,8)&24&(14,5)\\
+27&t^2+122t+90&t^2+5t+83&(105,140)&144&(25,108)\\
+35&t^2+36t+32&t^2+51t+21&(48,57)&72&(16,31)\\
+41&t^2+72t+79&t^2+58t+38&(7,30)&120&(26,84)
+\end{array}
+\]
+In each case $R$ is not a triple. The missing points
+$O,(0,0),(4,\pm4k)$ remove the degree and a subgroup killed by four
+from the Picard group. Thus $R$ survives in $\operatorname{Pic}(U)/3$.
+The Kummer injection into $H^2(U,\mu_3)$ proves nonvanishing of
+the cup.
+
+Over the finite field its edge is nonzero, since the geometric
+open curve has zero second cohomology and the field has
+$3$-cohomological dimension one. Over $\mathbf Z_p$ the compact
+model is smooth proper and the four sections stay disjoint.
+Proper smooth base change and localization identify the geometric
+degree-one modules of the open fibres. The cup extends over this
+open model, so by functoriality its local edge is the inflation of
+the special-fibre edge. This inflation is injective by
+inflation--restriction. Finally the compact class restricts to this
+edge. Indeed the horizontal tame symbols are trivial, and a compact
+lift may be made geometrically of degree zero by subtracting a class
+at $O$. Any remaining boundary ambiguity of degree zero is killed
+by four. Thus nonvanishing on the open curve detects the compact
+class, without a claim that every open class lifts.
+\end{proof}
+
+\subsection{Three scalars and five rows}
+
+We recall the path calculation of \cite[\S3]{Z231}, specifying where
+the new curves enter. Set $\delta=k(k+4)$,
+$K_0=\mathbf Q(\sqrt\delta)$, $F=K_0(i)$ and write $G_J$ for the
+absolute Galois group of $J$. Use the pointed twist
+\[
+ \delta s^2=(k+x+x^{-1})^2-4,\qquad o=(1,1),\quad x\ne0,
+ \qquad 2y=-k-x-x^{-1}+\sqrt\delta\,s
+\]
+where the last identification is over $K_0$.
+Let $I$ be the augmentation ideal of the integral group ring of the
+geometric topological fundamental group based at $o$, free on five
+loops. Galois actions on finite quotients use the section at $o$ and
+comparison of finite covers. Write $a,b,d$ for the windings of
+$x,y,x+y$ on $I/I^2$. The peripheral columns, in order of zero--zero,
+zero--pole, pole--zero and pole--pole, are
+\[
+ \begin{pmatrix}1&1&-1&-1\\1&-1&1&-1\\2&-1&-1&0\end{pmatrix}.
+\]
+Indeed $(x+y)(xy+1)=-kxy$. The twist sends $y$ to $y^{-1}$ and
+$x+y$ to $-kx/(x+y)$, so the row span is stable. The first three
+columns have determinant four. Modulo every odd integer the
+common kernel maps isomorphically onto compact homology $H_{\rm c}$.
+
+Quotient the group ring by $I^3$ and by the kernel of $a\otimes b$
+on $I^2/I^3$. This is stable since the first two rows transform by
+the cyclotomic character $\chi$ and its quadratic twist. In the lifts
+given by free generators minus one, loops in the algebra of graded
+ranks $1,5,1$ multiply by
+\[
+ (v,r)(v',r')=(v+v',r+r'+a(v)b(v')).
+\]
+Modulo odd $m$ the image has order $m^6$ by surjectivity on the
+first layer and the central commutator $-2$ of the first two
+peripheral loops. With $f_0$ the last coordinate, set
+$f=f_0+f_0c_\infty$ for complex conjugation. The change to
+augmentation, windings, compact coordinates and $f$ has absolute
+determinant eight.
+
+On the kernel of augmentation and the three windings the action
+over $K_0$, in order $(f,H_{\rm c})$, has the form
+\[
+ \begin{pmatrix}\chi(g)^2&z(g)\\0&\rho_{\rm c}(g)\end{pmatrix}.
+\]
+Here $z(g)\rho_{\rm c}(g)^{-1}$ represents $\pm2z_\xi$ at every
+odd prime power. To see this put $\theta(\gamma)=f(\gamma-1)$.
+Its additive defect is $2a(\gamma)b(\gamma')$. For Kummer cocycles
+$A_x,B_y$ the cochain $2A_x\cup B_y+\mathrm dQ$, with
+$Q(\gamma g)=\theta(\gamma)$, vanishes on geometric pairs.
+Its mixed edge, evaluated on $(g,\gamma)$ minus $({}^g\gamma,g)$,
+is
+\[
+ \chi(g)^2\theta(\gamma)-\theta({}^g\gamma)
+ +2A_x(g)\chi(g)b(\gamma)-2a({}^g\gamma)B_y(g).
+\]
+On the common kernel the last two terms vanish. Transport the
+remaining row by $\rho_{\rm c}(g)^{-1}$ and use the inverse to
+compact pullback given by restriction to this kernel.
+
+With $u_0=(1,0)$ the primitive horizontal row in real rectangular
+coordinates, observe on the first copy the $f$-row and on the
+second the $u_0$-row. Their sum over $G_F$ is
+\[
+ \chi(g)^2 v+z(g)w+u_0\rho_{\rm c}(g)w'
+\]
+on a scalar and two columns of length two. If $z_\xi\bmod n=0$
+for an odd $n$, then over $K_0$ one has
+$z(g)=b_*(\rho_{\rm c}(g)-\chi(g)^2\operatorname{id})$.
+Complex conjugation fixes $f$ and belongs to $G_{K_0}$.
+Thus $b_*=b_0 u_0$ modulo $n$, and the observations factor through
+the three scalars $v-b_0u_0 w$ and the entries of $w'+b_0w$.
+
+Modulo three, Frobenius at two has characteristic discriminant
+$-7$, a nonsquare. The prime $k-4=19,23,31,37$, respectively,
+divides the minimal discriminant exactly once. By Tate
+uniformization after at most unramified quadratic extension,
+inertia supplies a nontrivial transvection. Irreducibility gives
+a conjugate with a different fixed line, yielding both elementary
+subgroups. The determinant is cyclotomic, so the compact image is
+$\mathrm{GL}_2(\mathbf F_3)$. Restriction to $F$ preserves this image.
+Indeed the abelian quotient leaves the commutator subgroup
+$\mathrm{SL}_2(\mathbf F_3)$ in the image, and $\delta\equiv5\bmod8$
+excludes both square classes $1,3$, so $\sqrt{-3}\notin F$.
+
+The class in Proposition~\ref{prop:residual-four} remains nonzero
+over $F$ by restriction and corestriction, since $[F:\mathbf Q]=4$.
+If $z$ vanished on the compact kernel, its cocycle would descend
+to the compact image. The central $-1$ acts by $-1$ on the row
+module, forcing its first cohomology to vanish. Thus the kernel
+gives a nonzero translation, and by irreducibility all nine.
+Since $\chi^2=1$ modulo three, the $72$ rows $(1,z,u_0\rho_{\rm c})$
+are equidistributed on $G_F$. In particular the five rows
+\[
+ \begin{pmatrix}
+ 1&0&0&1&0\\1&1&0&1&0\\1&0&1&1&0\\1&0&0&2&0\\1&0&0&0&1
+ \end{pmatrix}
+\]
+have determinant one, each on a disjoint set of measure $1/144$
+in $G_{\mathbf Q(i)}$. The marked comparison is needed separately
+to produce the modulus $n$ from a rational slope.
